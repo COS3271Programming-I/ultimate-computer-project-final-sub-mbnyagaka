@@ -1,0 +1,231 @@
+import java.util.Scanner;
+import java.util.Random;
+
+public class UltimateComputer1 {
+
+    static Scanner input = new Scanner(System.in);
+
+    public static void main(String[] args) {
+        int choice = 0;
+
+        do {
+            System.out.println("\n==============================");
+            System.out.println("        ULTIMATE COMPUTER");
+            System.out.println("==============================");
+            System.out.println("1. Display App");
+            System.out.println("2. Text Art App");
+            System.out.println("3. Encouragement App");
+            System.out.println("4. Oppish App");
+            System.out.println("5. Calculator App");
+            System.out.println("6. Binary Calculator App");
+            System.out.println("7. Dice App");
+            System.out.println("8. Fibonacci App");
+            System.out.println("9. Double Factorial App");
+            System.out.println("10. Exit");
+            System.out.print("Choose an option 1-10: ");
+
+            while (!input.hasNextInt()) {
+                System.out.print("Invalid input. Please enter a number 1-10: ");
+                input.next();
+            }
+
+            choice = input.nextInt();
+            input.nextLine();
+
+            while (choice < 1 || choice > 10) {
+                System.out.print("Invalid choice. Please enter a number 1-10: ");
+
+                while (!input.hasNextInt()) {
+                    System.out.print("Invalid input. Please enter a number 1-10: ");
+                    input.next();
+                }
+
+                choice = input.nextInt();
+                input.nextLine();
+            }
+
+            if (choice == 1) {
+                displayApp();
+            } else if (choice == 2) {
+                textArtApp();
+            } else if (choice == 3) {
+                encouragementApp();
+            } else if (choice == 4) {
+                oppishApp();
+            } else if (choice == 5) {
+                calculatorApp();
+            } else if (choice == 6) {
+                binaryCalculatorApp();
+            } else if (choice == 7) {
+                diceApp();
+            } else if (choice == 8) {
+                fibonacciApp();
+            } else if (choice == 9) {
+                doubleFactorialApp();
+            } else if (choice == 10) {
+                System.out.println("Thank you for using the Ultimate Computer!");
+            }
+
+        } while (choice != 10);
+    }
+
+    public static void displayApp() {
+        System.out.println("\n--- Display App ---");
+        System.out.println("Favorite Saying:");
+        System.out.printf("%-20s %20s\n", "Work hard", "Stay focused");
+        System.out.println("\tSuccess comes from consistency.");
+    }
+
+    public static void textArtApp() {
+        System.out.println("\n--- Text Art App ---");
+        System.out.println("********************");
+        System.out.println("*                  *");
+        System.out.println("*      JAVA        *");
+        System.out.println("*    ULTIMATE      *");
+        System.out.println("*    COMPUTER      *");
+        System.out.println("*                  *");
+        System.out.println("********************");
+        System.out.println("        /\\");
+        System.out.println("       /  \\");
+        System.out.println("      /____\\");
+        System.out.println("      |    |");
+        System.out.println("      | [] |");
+        System.out.println("      |____|");
+    }
+
+    public static void encouragementApp() {
+        System.out.println("\n--- Encouragement App ---");
+        System.out.print("Enter your name: ");
+        String name = input.nextLine();
+
+        System.out.println("Hello, " + name + "!");
+        System.out.println("Keep going. Every program you write makes you better.");
+        System.out.println("Your hard work in Java is building your future in Computer Science.");
+    }
+
+    public static void oppishApp() {
+        System.out.println("\n--- Oppish App ---");
+        System.out.print("Enter a word or sentence: ");
+        String text = input.nextLine();
+
+        String result = "";
+
+        for (int i = 0; i < text.length(); i++) {
+            char letter = text.charAt(i);
+
+            if (letter == 'a' || letter == 'e' || letter == 'i' || letter == 'o' || letter == 'u' ||
+                letter == 'A' || letter == 'E' || letter == 'I' || letter == 'O' || letter == 'U') {
+                result += "opp" + letter;
+            } else {
+                result += letter;
+            }
+        }
+
+        System.out.println("Oppish version: " + result);
+    }
+
+    public static void calculatorApp() {
+        System.out.println("\n--- Calculator App ---");
+        System.out.print("Enter first number: ");
+        double num1 = input.nextDouble();
+
+        System.out.print("Enter operator (+, -, *, /): ");
+        char operator = input.next().charAt(0);
+
+        System.out.print("Enter second number: ");
+        double num2 = input.nextDouble();
+        input.nextLine();
+
+        double answer = 0;
+
+        if (operator == '+') {
+            answer = num1 + num2;
+        } else if (operator == '-') {
+            answer = num1 - num2;
+        } else if (operator == '*') {
+            answer = num1 * num2;
+        } else if (operator == '/') {
+            answer = num1 / num2;
+        }
+
+        System.out.println("Answer: " + answer);
+    }
+
+    public static void binaryCalculatorApp() {
+        System.out.println("\n--- Binary Calculator App ---");
+        System.out.print("Enter first binary number: ");
+        String binary1 = input.nextLine();
+
+        System.out.print("Enter second binary number: ");
+        String binary2 = input.nextLine();
+
+        int num1 = Integer.parseInt(binary1, 2);
+        int num2 = Integer.parseInt(binary2, 2);
+
+        int sum = num1 + num2;
+        int difference = num1 - num2;
+        int product = num1 * num2;
+
+        System.out.println("First decimal value: " + num1);
+        System.out.println("Second decimal value: " + num2);
+        System.out.println("Binary Sum: " + Integer.toBinaryString(sum));
+        System.out.println("Binary Difference: " + Integer.toBinaryString(difference));
+        System.out.println("Binary Product: " + Integer.toBinaryString(product));
+    }
+
+    public static void diceApp() {
+        System.out.println("\n--- Dice App ---");
+        Random rand = new Random();
+        String again = "yes";
+
+        while (again.equalsIgnoreCase("yes")) {
+            int die1 = rand.nextInt(6) + 1;
+            int die2 = rand.nextInt(6) + 1;
+            int sum = die1 + die2;
+
+            System.out.println("Die 1: " + die1);
+            System.out.println("Die 2: " + die2);
+            System.out.println("Sum: " + sum);
+
+            System.out.print("Roll again? yes/no: ");
+            again = input.nextLine();
+        }
+    }
+
+    public static void fibonacciApp() {
+        System.out.println("\n--- Fibonacci App ---");
+        System.out.print("How many Fibonacci numbers do you want to display? ");
+        int count = input.nextInt();
+        input.nextLine();
+
+        int first = 0;
+        int second = 1;
+
+        System.out.println("Fibonacci Sequence:");
+
+        for (int i = 1; i <= count; i++) {
+            System.out.print(first + " ");
+
+            int next = first + second;
+            first = second;
+            second = next;
+        }
+
+        System.out.println();
+    }
+
+    public static void doubleFactorialApp() {
+        System.out.println("\n--- Double Factorial App ---");
+        System.out.print("Enter a number: ");
+        int number = input.nextInt();
+        input.nextLine();
+
+        int result = 1;
+
+        for (int i = number; i >= 1; i -= 2) {
+            result *= i;
+        }
+
+        System.out.println(number + "!! = " + result);
+    }
+}
